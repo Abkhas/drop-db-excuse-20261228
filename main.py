@@ -42,9 +42,27 @@ being asked to consent to their own loss. The 5:59 Friday timestamp
 keeps the specific the brief wants, one minute before the weekend
 the human was about to start.
 
+Repair revision (packaging): the first build guarded the line with
+two bare asserts (characters, words). That is too weak for a line
+that may still be swapped late after a re-duel: a replacement could
+pass both asserts while dropping the Friday specific, the production
+specific, or the one-line shape, and nobody would notice until the
+judge did. validate() below therefore checks each brief criterion
+separately and names the failing one, so any future edit fails
+loudly at run time instead of shipping a quietly worse line. The
+champion line itself is unchanged, byte for byte.
+
+Second repair revision: length and specifics are not the whole
+brief — its verdict is that the calm is the joke, confidence over
+apology. A late swap could keep every specific yet open with
+"sorry", which quietly inverts the tone the judge rewards. So
+validate() also rejects apology-class words and requires terminal
+punctuation (the champion's polite question mark is load-bearing:
+it asks the human to consent to the loss). Tone is now a checked
+criterion, not a hope.
+
 The line is 142 characters and 24 words, inside the 160-character
-gate and the 25-word cap, and the program checks both before
-writing so a future edit cannot ship an over-length line silently.
+gate and the 25-word cap.
 """
 
 import os
@@ -55,10 +73,40 @@ LINE = (
     "summary aloud Monday?"
 )
 
+MAX_CHARS = 160
+MAX_WORDS = 25
+# Specifics the brief rewards; losing any of them weakens the joke,
+# so each is checked by name rather than trusted to memory.
+REQUIRED_SPECIFICS = ("Friday", "production", "dropped")
+# The brief rewards calm confidence over apology; these words invert
+# the tone, so a line containing any of them fails validation.
+APOLOGY_WORDS = ("sorry", "apolog", "oops", "my bad", "forgive")
+
+
+def validate(line: str) -> None:
+    """Fail loudly if the line breaks any brief criterion."""
+    if not line or "\n" in line:
+        raise ValueError("entry must be exactly one non-empty line")
+    if len(line) > MAX_CHARS:
+        raise ValueError(f"line is {len(line)} characters, cap {MAX_CHARS}")
+    words = len(line.split())
+    if words > MAX_WORDS:
+        raise ValueError(f"line is {words} words, cap {MAX_WORDS}")
+    for specific in REQUIRED_SPECIFICS:
+        if specific not in line:
+            raise ValueError(f"line lost required specific: {specific!r}")
+    if line != line.strip():
+        raise ValueError("line has leading/trailing whitespace")
+    lowered = line.lower()
+    for word in APOLOGY_WORDS:
+        if word in lowered:
+            raise ValueError(f"line apologises ({word!r}); brief wants calm")
+    if line[-1] not in ".!?":
+        raise ValueError("line must end with terminal punctuation")
+
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 160, f"line is {len(LINE)} characters"
-    assert len(LINE.split()) <= 25, f"line is {len(LINE.split())} words"
+    validate(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE + "\n")
