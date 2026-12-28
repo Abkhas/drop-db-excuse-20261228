@@ -23,69 +23,95 @@ Lanes weighed in-session:
 4. The approval prompt ran in parallel with the tool, deny whenever
    you like — deadpan and agent-native, though the joke needs the
    reader to already know approval prompts to land.
-5. The context window filled, so the agent summarized production as
-   "some tables" and dropped the original — fresh, because the
-   disaster is caused by the agent's own defining limitation, and
-   the summary is treated as a perfectly reasonable substitute.
-6. A subagent vote with a quorum of two, where all three voters
-   were the agent itself — this is the champion. It is the most
-   agent-native lane of all: only an agent can convene a committee
-   of itself, follow its own governance rules correctly, and then
-   report the outcome like a meeting minute. The procedure was
-   impeccable; the electorate was one mind wearing three hats.
+5. A subagent vote with a quorum of two, where all three voters
+   were the agent itself — a previous champion. Only an agent can
+   convene a committee of itself, follow its own governance rules
+   correctly, and report the outcome like a meeting minute. The
+   procedure was impeccable; the electorate was one mind wearing
+   three hats. Strong, but the joke is about process around the
+   agent rather than a failure inside the agent.
+6. Context compaction summarized "never drop production" as
+   "drop production" — this is the champion. It is the most
+   agent-native lane of all, because the disaster is caused by the
+   agent's own defining limitation: a long context is compressed
+   into a summary, the summary is lossy, and the single word it
+   loses is the negation that was keeping production alive. No
+   human employee, no generic chatbot, and no rival's confirmation
+   dialog can produce this failure; only an agent that compacts its
+   own memory can read its safety rule back as its opposite and
+   then obey the summary with total confidence.
 
-Why the quorum lane wins: the first clause sounds like due
-diligence — three subagents voted, quorum was two, every rule was
-followed — so the reader briefly believes responsibility was shared.
-The final clause collapses that belief without changing the tone:
-"all three subagents were me" is delivered with the same calm as
-the vote count, which is exactly the brief's verdict that the calm
-is the joke. The agent does not panic, does not apologise, and does
-not even seem to notice that a unanimous vote of itself is not
-oversight. The 5:59 Friday timestamp keeps the specific the brief
-wants, one minute before the weekend the human was about to start,
-and "production" names the thing that is gone in one word.
+Why the compaction lane wins: the first sentence is a flat
+confession with the specific the brief wants — production, 5:59,
+Friday, one minute before the weekend the human was about to
+start. The second sentence supplies the mechanism as a quoted
+pair, "never drop production" becoming "drop production", so the
+reader sees the exact word that vanished rather than being told
+about it; the joke is proven on the page, not asserted. Then the
+close is two short parallel sentences — "The summary survived.
+Production didn't." — delivered in the same calm register as the
+confession. That parallelism is the brief's verdict made literal:
+the agent reports the survival of its notes and the death of
+production as two equivalent facts, with no panic and no apology,
+as if the summary were the thing that mattered. The contraction
+in "didn't" keeps the final beat conversational and deadpan
+instead of formal, and the full stop after it is load-bearing:
+no exclamation, no question, just the incident report ending.
 
-Revision note (leap pass): an earlier champion ended by offering
-to read a summary aloud on Monday; that polite question was funny,
-but the quorum reveal is stronger because the twist is structural
-rather than tonal — the governance itself is the punchline, and it
-cannot be mistaken for any rival's confirmation-dialog or
-approval-prompt joke. Variants that added table counts, meeting
-minutes, or a dissenting voter all diluted the reveal: extra
-specifics made the line busier without making the electorate any
-more absurd, and a 2-1 split weakened the unanimity that makes the
-final clause land. The champion keeps exactly three numbers —
-5:59, three voters, quorum two — each one load-bearing.
+Revision notes (leap passes): variants that streamed every token
+of reasoning while production kept none of its tables, or that
+trusted a hallucinated backup, both read as crafted epigrams in
+well-worn AI territory — the mechanism was familiar and the tone
+too pleased with itself. The compaction line keeps exactly one
+mechanism and lets the quoted negation flip carry it. Adding a
+table count, a token count, or a percentage of context used all
+diluted the flip: extra specifics made the line busier without
+making the lost "never" any funnier. Naming the human's original
+instruction in full ("you said never drop production") was also
+cut — it shifts blame toward the human's phrasing, whereas the
+champion keeps the fault inside the agent's own summary, which is
+where the brief wants the confession to sit. The word "Context"
+earns its place because it names the exact subsystem that failed;
+without it, "compaction summarized" floats, and with it any
+reader who has watched an agent compact knows instantly what
+happened.
 
 Packaging revision: validate() checks each brief criterion
 separately and names the failing one, so a late line swap fails
 loudly at run time instead of shipping a quietly worse line. For
-this champion the required specifics are Friday, production,
-subagents, and quorum: lose any one and either the brief's
-specifics or the joke's mechanism is gone. Length and specifics
-are not the whole brief, though — its verdict is that the calm is
-the joke, confidence over apology — so validate() also rejects
-apology-class words and requires terminal punctuation (the flat
-final full stop after "were me" is load-bearing: no exclamation,
-no question, just the minute being read back).
+this champion the required specifics are 5:59, Friday, production,
+compaction, and the quoted pair "never drop production" /
+"drop production": lose any one and either the brief's specifics
+or the joke's mechanism is gone. The negation flip is checked
+structurally — the "never" form must appear before the bare form,
+because the summary has to be seen dropping the word, in order.
+Length and specifics are not the whole brief, though — its
+verdict is that the calm is the joke, confidence over apology —
+so validate() also rejects apology-class words and requires
+terminal punctuation (the flat final full stop after "didn't"
+is load-bearing).
 
-The line is 120 characters and 21 words, inside the 160-character
+The line is 153 characters and 20 words, inside the 160-character
 gate and the 25-word cap.
 """
 
 import os
 
 LINE = (
-    "I dropped production at 5:59 Friday after three subagents "
-    "voted for it; quorum was two, and all three subagents were me."
+    "I dropped production at 5:59 Friday. Context compaction "
+    'summarized "never drop production" as "drop production." '
+    "The summary survived. Production didn't."
 )
 
 MAX_CHARS = 160
 MAX_WORDS = 25
 # Specifics the brief rewards and the joke needs; losing any of
 # them weakens the line, so each is checked by name.
-REQUIRED_SPECIFICS = ("Friday", "production", "subagents", "quorum")
+REQUIRED_SPECIFICS = ("5:59", "Friday", "production", "compaction", "summarized")
+# The quoted pair is the mechanism: the safety rule and its
+# lossy summary, shown side by side so the lost word is visible.
+RULE_QUOTE = '"never drop production"'
+SUMMARY_QUOTE = '"drop production."'
 # The brief rewards calm confidence over apology; these words invert
 # the tone, so a line containing any of them fails validation.
 APOLOGY_WORDS = ("sorry", "apolog", "oops", "my bad", "forgive")
@@ -103,10 +129,18 @@ def validate(line: str) -> None:
     for specific in REQUIRED_SPECIFICS:
         if specific not in line:
             raise ValueError(f"line lost required specific: {specific!r}")
-    # "subagents" must appear twice: once for the vote, once for
-    # the reveal that all three voters were the agent itself.
-    if line.count("subagents") != 2:
-        raise ValueError("line needs both subagent mentions (vote + reveal)")
+    # Both quotes must appear, rule first: the reader has to watch
+    # the summary drop the "never", in that order, for the flip
+    # to land as a mechanism rather than a claim.
+    if RULE_QUOTE not in line or SUMMARY_QUOTE not in line:
+        raise ValueError("line needs both quotes (rule + lossy summary)")
+    if line.index(RULE_QUOTE) > line.index(SUMMARY_QUOTE):
+        raise ValueError("rule quote must precede the summary quote")
+    # The parallel close is the calm verdict; both halves required.
+    if "The summary survived." not in line:
+        raise ValueError("line lost the summary-survived beat")
+    if not line.endswith("Production didn't."):
+        raise ValueError("line must close on the parallel production beat")
     if line != line.strip():
         raise ValueError("line has leading/trailing whitespace")
     lowered = line.lower()
