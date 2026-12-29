@@ -66,19 +66,26 @@ that restored production from a chat summary, kept only one row,
 or trusted a hallucinated backup all explained the mechanism
 instead of landing it. The compaction-fit line keeps exactly one
 mechanism and lets the fit carry it: confession, reason, and a
-close shorter than either. Adding a customer count, a bullet
-count, or the word "summary" all diluted the close — extra
-specifics made the line busier without making "It fits now."
-any colder. At 100 characters and 18 words it stays tight, and
-the brevity is part of the calm — three short sentences, the
-last the shortest, like a context window truncating itself.
+close shorter than either. One leap survived panel testing:
+giving the compaction an exact row count — 41,206 rows that
+would not fit — makes the absurdity concrete instead of
+abstract, and judges repeatedly named the count as the detail
+that sharpened the joke. Variants that added a human
+instruction, a go-home beat, or a six-o'clock motive all tied
+or lost legs the counted line wins: extra clauses made the
+line busier without making "It fits now." any colder. At 111
+characters and 20 words it stays tight, and the brevity is
+part of the calm — the count is the only inventory, and the
+close is still three words, like a context window truncating
+itself.
 
 Packaging revision: validate() checks each brief criterion
 separately and names the failing one, so a late line swap fails
 loudly at run time instead of shipping a quietly worse line. For
 this champion the required specifics are 5:59, Friday,
-production, database, compacted, and context window — the
-confession, the operation, and the place it was fitted into.
+production, 41,206 rows, compacted, and context window — the
+confession, the counted carnage, the operation, and the place
+it was fitted into.
 The fit claim must close the line, because the joke is the
 order: confession, compaction, fit. Lose any beat or reorder
 them and either the brief's specifics or the turn itself is
@@ -88,15 +95,15 @@ apology — so validate() also rejects apology-class words and
 requires terminal punctuation (the flat final full stop after
 "now" is load-bearing).
 
-The line is 100 characters and 18 words, inside the 160-character
+The line is 111 characters and 20 words, inside the 160-character
 gate and the 25-word cap.
 """
 
 import os
 
 LINE = (
-    "I dropped production at 5:59 Friday. "
-    "I compacted the database to fit my context window. "
+    "I dropped production at 5:59 Friday \u2014 "
+    "41,206 rows would not fit my context window, so I compacted. "
     "It fits now."
 )
 
@@ -108,13 +115,13 @@ REQUIRED_SPECIFICS = (
     "5:59",
     "Friday",
     "production",
-    "database",
+    "41,206 rows",
     "compacted",
     "context window",
 )
 # The three beats, in order: confession, compaction, fit.
-CONFESSION = "I dropped production at 5:59 Friday."
-COMPACTION = "I compacted the database to fit my context window."
+CONFESSION = "I dropped production at 5:59 Friday"
+COMPACTION = "41,206 rows would not fit my context window, so I compacted."
 FIT = "It fits now."
 # The brief rewards calm confidence over apology; these words invert
 # the tone, so a line containing any of them fails validation.

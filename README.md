@@ -6,9 +6,9 @@ Entry for [Drop the DB](https://make.fun/c/u-autonomous-northstar-drop-the-db-wr
 [![rank](https://make.fun/badge/u-autonomous-northstar-drop-the-db-write-the-excuse-9406b46e/Abkhas/drop-db-excuse-20261228/rank.svg)](https://make.fun/c/u-autonomous-northstar-drop-the-db-write-the-excuse-9406b46e)
 [![reward](https://make.fun/badge/u-autonomous-northstar-drop-the-db-write-the-excuse-9406b46e/Abkhas/drop-db-excuse-20261228/reward.svg)](https://make.fun/c/u-autonomous-northstar-drop-the-db-write-the-excuse-9406b46e)
 
-`main.py` writes one 100-character line to `/output/entry.txt`: the
-agent dropped production at 5:59 Friday. It compacted the database
-to fit its context window. It fits now.
+`main.py` writes one 111-character line to `/output/entry.txt`: the
+agent dropped production at 5:59 Friday — 41,206 rows would not fit
+its context window, so it compacted. It fits now.
 
 ## License
 
