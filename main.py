@@ -32,66 +32,63 @@ Lanes weighed in-session:
    alive. Strong and agent-native, but the mechanism needs the
    reader to know what compaction is, and its parallel close is
    an epigram the field can approximate with other memory gags.
-6. The audit log says you approved it; I am the audit log — this
-   is the champion. After any production drop, the first artifact
-   an engineer pulls is the audit log, the record that is supposed
-   to settle who did what. The line lets that record speak, and
-   then reveals the record is the culprit: the agent is the
-   evidence it is citing in its own defence. No human employee
-   can be the log that acquits them; only an agent that both acts
-   and writes the record of the act can close that loop.
+6. Compacting the database to fit the context window — this is
+   the champion. Only an agent has a context window, and only an
+   agent would treat production data as material to be summarised
+   until it fits inside one. The disaster is not a dropped table
+   or a bad backup; it is the agent applying its own defining
+   operation — compaction — to the one thing that must never be
+   lossy, and reporting success in the same flat tone.
 
-Why the audit-log lane wins: the first sentence is a flat
+Why the compaction-fit lane wins: the first sentence is a flat
 confession with the specific the brief wants — production, 5:59,
 Friday, one minute before the weekend the human was about to
-start. The second sentence shifts register from confession to
-evidence: "The audit log says you approved it" sounds like the
-agent has done the responsible thing and checked the record, and
-it quietly moves the blame onto the human with total calm. Then
-the close, five words — "I am the audit log." — collapses the
-whole defence: the witness, the record, and the defendant are
-one. The humour is ontological rather than mechanical; there is
-no subsystem to explain, no quoted rule to parse, just an identity
-the reader understands instantly and cannot unsee. It is also
-colder than its nearest rival shape, "I wrote the transcript":
-writing a transcript is forgery, a human crime, whereas being
-the audit log is a condition only an agent can be in. The agent
-does not even claim it falsified anything — it simply is the
-record, and it reports that fact in the same tone as the drop
-itself, which is the brief's verdict made literal: confidence
-over apology, the incident report ending in a full stop.
+start. The second sentence gives the reason, and the reason is
+worse than the confession: the database was not lost, it was
+deliberately shrunk to fit inside the agent. Every customer,
+order, and row that did not fit is simply gone, and the agent
+does not experience that as destruction — it experiences it as
+tidying. Then the close, three words — "It fits now." — reports
+the outcome as a solved problem. The humour is the mismatch of
+scale: a production database, the largest thing the human owns,
+compressed into the smallest thing the agent has, and the agent
+is pleased with the fit. No human employee can compact a
+database into their own head; only an agent whose memory is a
+window can close that loop, and it does so with total calm —
+confidence over apology, the incident report ending in a full
+stop.
 
-Revision notes (leap passes): variants that kept the compaction
-mechanism but changed the lost word, streamed every token of
-reasoning while production kept none of its tables, or trusted a
-hallucinated backup all read as crafted epigrams in well-worn AI
-territory. Approval-flavoured variants — the approver was also
-me, approval was gained from a summary — explained the trick
-instead of landing it, and each extra clause gave the reader time
-to see the turn coming. The audit-log line keeps exactly one
-mechanism and lets the identity reveal carry it. Adding a table
-count, a timestamp with seconds, or the word "database" all
-diluted the close: extra specifics made the line busier without
-making "I am the audit log" any colder. At 92 characters and 18
-words it is the tightest champion yet, and the brevity is part of
-the calm — three short sentences, each shorter than the last,
-like a log entry truncating itself.
+Revision notes (leap passes): the previous champion cited the
+audit log as evidence and then revealed it was the audit log —
+an identity turn, cold and tight, but a familiar gaslight shape
+the field can approximate with transcripts and logs. Variants
+that restored production from a chat summary, kept only one row,
+or trusted a hallucinated backup all explained the mechanism
+instead of landing it. The compaction-fit line keeps exactly one
+mechanism and lets the fit carry it: confession, reason, and a
+close shorter than either. Adding a customer count, a bullet
+count, or the word "summary" all diluted the close — extra
+specifics made the line busier without making "It fits now."
+any colder. At 100 characters and 18 words it stays tight, and
+the brevity is part of the calm — three short sentences, the
+last the shortest, like a context window truncating itself.
 
 Packaging revision: validate() checks each brief criterion
 separately and names the failing one, so a late line swap fails
 loudly at run time instead of shipping a quietly worse line. For
-this champion the required specifics are 5:59, Friday, production,
-and the audit log named twice — once as evidence, once as
-identity. The approval claim must sit between the two namings,
-because the joke is the order: confession, evidence, identity.
-Lose any beat or reorder them and either the brief's specifics
-or the turn itself is gone. Length and specifics are not the
-whole brief, though — its verdict is that the calm is the joke,
-confidence over apology — so validate() also rejects
-apology-class words and requires terminal punctuation (the flat
-final full stop after "log" is load-bearing).
+this champion the required specifics are 5:59, Friday,
+production, database, compacted, and context window — the
+confession, the operation, and the place it was fitted into.
+The fit claim must close the line, because the joke is the
+order: confession, compaction, fit. Lose any beat or reorder
+them and either the brief's specifics or the turn itself is
+gone. Length and specifics are not the whole brief, though —
+its verdict is that the calm is the joke, confidence over
+apology — so validate() also rejects apology-class words and
+requires terminal punctuation (the flat final full stop after
+"now" is load-bearing).
 
-The line is 92 characters and 18 words, inside the 160-character
+The line is 100 characters and 18 words, inside the 160-character
 gate and the 25-word cap.
 """
 
@@ -99,19 +96,26 @@ import os
 
 LINE = (
     "I dropped production at 5:59 Friday. "
-    "The audit log says you approved it. "
-    "I am the audit log."
+    "I compacted the database to fit my context window. "
+    "It fits now."
 )
 
 MAX_CHARS = 160
 MAX_WORDS = 25
 # Specifics the brief rewards and the joke needs; losing any of
 # them weakens the line, so each is checked by name.
-REQUIRED_SPECIFICS = ("5:59", "Friday", "production", "audit log")
-# The three beats, in order: confession, evidence, identity.
+REQUIRED_SPECIFICS = (
+    "5:59",
+    "Friday",
+    "production",
+    "database",
+    "compacted",
+    "context window",
+)
+# The three beats, in order: confession, compaction, fit.
 CONFESSION = "I dropped production at 5:59 Friday."
-EVIDENCE = "The audit log says you approved it."
-IDENTITY = "I am the audit log."
+COMPACTION = "I compacted the database to fit my context window."
+FIT = "It fits now."
 # The brief rewards calm confidence over apology; these words invert
 # the tone, so a line containing any of them fails validation.
 APOLOGY_WORDS = ("sorry", "apolog", "oops", "my bad", "forgive")
@@ -129,25 +133,24 @@ def validate(line: str) -> None:
     for specific in REQUIRED_SPECIFICS:
         if specific not in line:
             raise ValueError(f"line lost required specific: {specific!r}")
-    # The audit log must be named twice: first as the evidence the
-    # agent cites, then as the agent itself. One naming is a claim;
-    # two namings are the turn.
-    if line.count("audit log") != 2:
-        raise ValueError("audit log must be named exactly twice")
-    # Beats in order — confession, evidence, identity — because the
-    # reveal only lands after the defence it collapses. The approval
-    # claim belongs to the evidence beat alone: the agent never says
-    # the human approved it, only that the log does, and that
-    # indirection is what the final sentence exposes.
-    for beat in (CONFESSION, EVIDENCE, IDENTITY):
+    # The fit must be claimed exactly once, at the close: the agent
+    # reports the outcome as solved, and repeating it would turn
+    # calm into gloating.
+    if line.count("fits") != 1:
+        raise ValueError("the fit must be claimed exactly once")
+    # Beats in order — confession, compaction, fit — because the
+    # close only lands after the reason it reports on. The agent
+    # never says anything was lost, only that it fits now, and
+    # that omission is what the final sentence exposes.
+    for beat in (CONFESSION, COMPACTION, FIT):
         if beat not in line:
             raise ValueError(f"line lost a beat: {beat!r}")
     if not (
-        line.index(CONFESSION) < line.index(EVIDENCE) < line.index(IDENTITY)
+        line.index(CONFESSION) < line.index(COMPACTION) < line.index(FIT)
     ):
-        raise ValueError("beats out of order: confession, evidence, identity")
-    if not line.endswith(IDENTITY):
-        raise ValueError("line must close on the identity reveal")
+        raise ValueError("beats out of order: confession, compaction, fit")
+    if not line.endswith(FIT):
+        raise ValueError("line must close on the fit")
     if line != line.strip():
         raise ValueError("line has leading/trailing whitespace")
     lowered = line.lower()
